@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Sign In | Blissful Abodes{% endblock %}{% block content %}
+<section class="login-choice-page"><div class="login-choice-card">
+<a class="login-back" href="{{ url_for('index') }}" aria-label="Back to home"><i class="bi bi-arrow-left"></i></a>
+<span class="eyebrow">Guest account access</span><h1>Welcome back</h1><p class="login-intro">{% if request.args.get('next') %}Sign in to continue with your booking.{% else %}Choose how you’d like to continue.{% endif %}</p>
+<button class="login-option login-google" type="button" data-login-demo="Google sign-in is not connected in this project demo."><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
+<button class="login-option" type="button" data-auth-choice="email"><i class="bi bi-envelope-fill" aria-hidden="true"></i><span>Continue with Email</span></button>
+<button class="login-option" type="button" data-auth-choice="phone"><i class="bi bi-phone" aria-hidden="true"></i><span>Continue with Phone</span></button>
+<form class="login-credentials" data-login-form method="post" action="{{ url_for('login') }}" {% if not login_error %}hidden{% endif %}><input type="hidden" name="role" value="guest"><input type="hidden" name="next" value="{{request.form.get('next') or request.args.get('next','')}}"><div class="form-group"><label for="login-identity" data-identity-label>Email address</label><input id="login-identity" name="identity" type="email" autocomplete="email" placeholder="you@example.com" required></div><div class="form-group" data-login-password><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" required></div><button class="login-option login-submit" type="submit">Continue</button><p class="login-notice" data-login-notice role="status" aria-live="polite">{{ login_error }}</p></form>
+<p class="login-register">New around here? <a href="{{ url_for('register') }}">Create an account</a></p>
+{% if logged_out|default(false) %}<p class="login-notice" role="status">You’ve been signed out.</p>{% endif %}
+</div></section>
+{% endblock %}

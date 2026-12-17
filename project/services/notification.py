@@ -1,0 +1,1 @@
+"""SNS notification module placeholder."""
